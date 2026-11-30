@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "algoritm 3 lab", "algoritm 3 lab.vcxproj", "{901D9C19-2286-4CF9-832D-8E6C6E2E8094}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Debug|x64.ActiveCfg = Debug|x64
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Debug|x64.Build.0 = Debug|x64
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Debug|x86.ActiveCfg = Debug|Win32
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Debug|x86.Build.0 = Debug|Win32
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Release|x64.ActiveCfg = Release|x64
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Release|x64.Build.0 = Release|x64
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Release|x86.ActiveCfg = Release|Win32
+		{901D9C19-2286-4CF9-832D-8E6C6E2E8094}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0BDC6112-A825-4C96-853C-73218F25129E}
+	EndGlobalSection
+EndGlobal
