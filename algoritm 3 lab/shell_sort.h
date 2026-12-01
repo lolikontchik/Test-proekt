@@ -1,37 +1,134 @@
 #pragma once
 
+#include <iostream>
 #include <vector>
-#include <string>
-#include <cstddef>
-#include <chrono>
+#include <algorithm>
 
-// 1. Сортировка Шелла
-using GapFunc = std::size_t(*)(std::size_t n, std::size_t k);
+using namespace std;
 
-// Три варианта выбора промежутков
-std::size_t gapShellOriginal(std::size_t n, std::size_t k);   // n/2, n/4, ... (Шелл, 1959)
-std::size_t gapKnuth(std::size_t n, std::size_t k);           // (3^k - 1)/2 : 1, 4, 13, 40, ...
-std::size_t gapHibbard(std::size_t n, std::size_t k);         // 2^k - 1 : 1, 3, 7, 15, ...
+// Вывод массива
+inline void PrintArr(const vector<int>& a)
+{
+    for (size_t i = 0; i < a.size(); ++i)
+    {
+        cout << a[i] << " ";
+    }
+    cout << "\n";
+}
 
-// Сортировка Шелла с заданной функцией выбора промежутков
-void shellSort(std::vector<int>& a, GapFunc gapFunc);
+// Проверка на упорядоченность
+inline bool Sorted(const vector<int>& a)
+{
+    for (size_t i = 1; i < a.size(); ++i)
+    {
+        if (a[i - 1] > a[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
 
-// Проверка массива на упорядоченность (неубывание)
-bool isSorted(const std::vector<int>& a);
+// Сортировка Шелла (принимает готовый вектор промежутков)
+inline void ShellSort(vector<int>& a, const vector<int>& h)
+{
+    int n = (int)a.size();
 
-// 2. Работа с массивами
-std::vector<int> generateRandomArray(std::size_t n, int lo, int hi,
-    unsigned long long seed = 42);
+    // Проходим по всем промежуткам из вектора h
+    for (size_t i = 0; i < h.size(); ++i)
+    {
+        int s = h[i];
 
-// Сохранение/загрузка массива в бинарный файл
-bool saveArrayToFile(const std::vector<int>& a, const std::string& filename);
-bool loadArrayFromFile(std::vector<int>& a, const std::string& filename);
+        // Сортировка вставками с шагом s
+        for (int b = 0; b < s; ++b)
+        {
+            int j = b + s;
 
-// 3. Таймер
-class Timer {
-public:
-    void start();
-    double stopMs(); // время в миллисекундах
-private:
-    std::chrono::high_resolution_clock::time_point begin_;
-};
+            while (j < n)
+            {
+                int x = a[j];
+                int k = j - s;
+
+                while (k >= 0 && a[k] > x)
+                {
+                    a[k + s] = a[k];
+                    k = k - s;
+                }
+
+                a[k + s] = x;
+                j = j + s;
+            }
+        }
+    }
+}
+
+// 1. Классическая последовательность Шелла (n/2, n/4, ..., 1)
+inline vector<int> GetShell(int n)
+{
+    vector<int> h;
+    for (int gap = n / 2; gap > 0; gap /= 2)
+    {
+        h.push_back(gap);
+    }
+    if (h.empty() || h.back() != 1)
+    {
+        h.push_back(1);
+    }
+    return h;
+}
+
+// 2. Последовательность Кнута (1, 4, 13, 40, ...)
+inline vector<int> GetKnuth(int n)
+{
+    vector<int> h;
+    int gap = 1;
+    while (gap < n)
+    {
+        h.push_back(gap);
+        gap = 3 * gap + 1;
+    }
+    reverse(h.begin(), h.end());
+    return h;
+}
+
+// 3. Последовательность Сэджвика (1, 5, 19, 41, 109, ...)
+inline vector<int> GetSedgewick(int n)
+{
+    vector<int> h;
+    int j = 0;
+
+    while (true)
+    {
+        int gap = 0;
+
+        // Формула Сэджвика:
+        // Для четных j: 9 * 2^j - 9 * 2^(j/2) + 1
+        // Для нечетных j: 8 * 2^j - 6 * 2^((j+1)/2) + 1
+        if (j % 2 == 0)
+        {
+            gap = 9 * (1 << j) - 9 * (1 << (j / 2)) + 1;
+        }
+        else
+        {
+            gap = 8 * (1 << j) - 6 * (1 << ((j + 1) / 2)) + 1;
+        }
+
+        if (gap >= n)
+        {
+            break;
+        }
+
+        h.push_back(gap);
+        j++;
+    }
+
+    if (h.empty())
+    {
+        h.push_back(1);
+    }
+    else
+    {
+        reverse(h.begin(), h.end());
+    }
+    return h;
+}
